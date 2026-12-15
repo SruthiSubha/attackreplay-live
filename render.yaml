@@ -1,0 +1,17 @@
+# Render deployment for the backend (free tier).
+# In the Render dashboard, add your secrets: GROQ_API_KEY, and set
+# FRONTEND_ORIGINS to your Vercel URL. Keep REPLAY_ONLY=true for a public demo.
+services:
+  - type: web
+    name: attackreplay-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: REPLAY_ONLY
+        value: "true"
